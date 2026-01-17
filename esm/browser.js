@@ -4,6 +4,7 @@ export * from './browser/BrowserBarcodeReader';
 export * from './browser/BrowserCodeReader';
 export * from './browser/BrowserDatamatrixCodeReader';
 export * from './browser/BrowserMultiFormatReader';
+export * from './browser/BrowserMultipleBarcodeReader';
 export * from './browser/BrowserPDF417Reader';
 export * from './browser/BrowserQRCodeReader';
 export * from './browser/BrowserQRCodeSvgWriter';

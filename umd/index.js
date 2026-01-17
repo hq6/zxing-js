@@ -171,6 +171,12 @@
           return this.matrix;
       }
       /**
+       * @return The underlying LuminanceSource.
+       */
+      getLuminanceSource() {
+          return this.binarizer.getLuminanceSource();
+      }
+      /**
        * @return Whether this bitmap can be cropped.
        */
       isCropSupported() {
@@ -2890,7 +2896,7 @@
       }
   }
 
-  var __awaiter = ((globalThis || global || self || window || undefined) && (globalThis || global || self || window || undefined).__awaiter) || function (thisArg, _arguments, P, generator) {
+  var __awaiter$1 = ((globalThis || global || self || window || undefined) && (globalThis || global || self || window || undefined).__awaiter) || function (thisArg, _arguments, P, generator) {
       function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
       return new (P || (P = Promise))(function (resolve, reject) {
           function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
@@ -2975,7 +2981,7 @@
        * Lists all the available video input devices.
        */
       listVideoInputDevices() {
-          return __awaiter(this, void 0, void 0, function* () {
+          return __awaiter$1(this, void 0, void 0, function* () {
               if (!this.hasNavigator) {
                   throw new Error("Can't enumerate devices, navigator is not present.");
               }
@@ -3008,7 +3014,7 @@
        * @deprecated Use `listVideoInputDevices` instead.
        */
       getVideoInputDevices() {
-          return __awaiter(this, void 0, void 0, function* () {
+          return __awaiter$1(this, void 0, void 0, function* () {
               const devices = yield this.listVideoInputDevices();
               return devices.map(d => new VideoInputDevice(d.deviceId, d.label));
           });
@@ -3017,7 +3023,7 @@
        * Let's you find a device using it's Id.
        */
       findDeviceById(deviceId) {
-          return __awaiter(this, void 0, void 0, function* () {
+          return __awaiter$1(this, void 0, void 0, function* () {
               const devices = yield this.listVideoInputDevices();
               if (!devices) {
                   return null;
@@ -3037,7 +3043,7 @@
        * @deprecated Use `decodeOnceFromVideoDevice` instead.
        */
       decodeFromInputVideoDevice(deviceId, videoSource) {
-          return __awaiter(this, void 0, void 0, function* () {
+          return __awaiter$1(this, void 0, void 0, function* () {
               return yield this.decodeOnceFromVideoDevice(deviceId, videoSource);
           });
       }
@@ -3051,7 +3057,7 @@
        * @memberOf BrowserCodeReader
        */
       decodeOnceFromVideoDevice(deviceId, videoSource) {
-          return __awaiter(this, void 0, void 0, function* () {
+          return __awaiter$1(this, void 0, void 0, function* () {
               this.reset();
               let videoConstraints;
               if (!deviceId) {
@@ -3074,7 +3080,7 @@
        * @memberOf BrowserCodeReader
        */
       decodeOnceFromConstraints(constraints, videoSource) {
-          return __awaiter(this, void 0, void 0, function* () {
+          return __awaiter$1(this, void 0, void 0, function* () {
               const stream = yield navigator.mediaDevices.getUserMedia(constraints);
               return yield this.decodeOnceFromStream(stream, videoSource);
           });
@@ -3089,7 +3095,7 @@
        * @memberOf BrowserCodeReader
        */
       decodeOnceFromStream(stream, videoSource) {
-          return __awaiter(this, void 0, void 0, function* () {
+          return __awaiter$1(this, void 0, void 0, function* () {
               this.reset();
               const video = yield this.attachStreamToVideo(stream, videoSource);
               const result = yield this.decodeOnce(video);
@@ -3108,7 +3114,7 @@
        * @deprecated Use `decodeFromVideoDevice` instead.
        */
       decodeFromInputVideoDeviceContinuously(deviceId, videoSource, callbackFn) {
-          return __awaiter(this, void 0, void 0, function* () {
+          return __awaiter$1(this, void 0, void 0, function* () {
               return yield this.decodeFromVideoDevice(deviceId, videoSource, callbackFn);
           });
       }
@@ -3122,7 +3128,7 @@
        * @memberOf BrowserCodeReader
        */
       decodeFromVideoDevice(deviceId, videoSource, callbackFn) {
-          return __awaiter(this, void 0, void 0, function* () {
+          return __awaiter$1(this, void 0, void 0, function* () {
               let videoConstraints;
               if (!deviceId) {
                   videoConstraints = { facingMode: 'environment' };
@@ -3144,7 +3150,7 @@
        * @memberOf BrowserCodeReader
        */
       decodeFromConstraints(constraints, videoSource, callbackFn) {
-          return __awaiter(this, void 0, void 0, function* () {
+          return __awaiter$1(this, void 0, void 0, function* () {
               const stream = yield navigator.mediaDevices.getUserMedia(constraints);
               return yield this.decodeFromStream(stream, videoSource, callbackFn);
           });
@@ -3159,7 +3165,7 @@
        * @memberOf BrowserCodeReader
        */
       decodeFromStream(stream, videoSource, callbackFn) {
-          return __awaiter(this, void 0, void 0, function* () {
+          return __awaiter$1(this, void 0, void 0, function* () {
               this.reset();
               const video = yield this.attachStreamToVideo(stream, videoSource);
               return yield this.decodeContinuously(video, callbackFn);
@@ -3184,7 +3190,7 @@
        * @param decodeFn A callback for the decode method.
        */
       attachStreamToVideo(stream, videoSource) {
-          return __awaiter(this, void 0, void 0, function* () {
+          return __awaiter$1(this, void 0, void 0, function* () {
               const videoElement = this.prepareVideoElement(videoSource);
               this.addVideoSource(videoElement, stream);
               this.videoElement = videoElement;
@@ -3229,7 +3235,7 @@
        * The play call is only made is the video is not already playing.
        */
       tryPlayVideo(videoElement) {
-          return __awaiter(this, void 0, void 0, function* () {
+          return __awaiter$1(this, void 0, void 0, function* () {
               if (this.isVideoPlaying(videoElement)) {
                   console.warn('Trying to play video that is already playing.');
                   return;
@@ -3410,7 +3416,7 @@
           });
       }
       _decodeOnLoadVideo(videoElement) {
-          return __awaiter(this, void 0, void 0, function* () {
+          return __awaiter$1(this, void 0, void 0, function* () {
               // plays the video
               yield this.playVideoOnLoadAsync(videoElement);
               // starts decoding after played the video
@@ -3418,7 +3424,7 @@
           });
       }
       _decodeOnLoadVideoContinuously(videoElement, callbackFn) {
-          return __awaiter(this, void 0, void 0, function* () {
+          return __awaiter$1(this, void 0, void 0, function* () {
               // plays the video
               yield this.playVideoOnLoadAsync(videoElement);
               // starts decoding after played the video
@@ -21508,6 +21514,515 @@
       }
   }
 
+  /*
+   * Copyright 2009 ZXing authors
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *      http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   */
+  /**
+   * A mutable wrapper around a LuminanceSource that allows modifying pixel values.
+   * Used for multi-barcode detection to white out detected barcode regions.
+   */
+  class MutableLuminanceSource extends LuminanceSource {
+      constructor(delegate) {
+          super(delegate.getWidth(), delegate.getHeight());
+          // Make a copy of the luminance data so we can modify it
+          this.buffer = new Uint8ClampedArray(delegate.getMatrix());
+      }
+      /**
+       * Whites out (sets to 255) a rectangular region of the luminance data.
+       * This is used to mask out already-detected barcodes so they won't be found again.
+       *
+       * @param left The left coordinate of the region
+       * @param top The top coordinate of the region
+       * @param width The width of the region
+       * @param height The height of the region
+       */
+      whiteOutRegion(left, top, width, height) {
+          const imgWidth = this.getWidth();
+          const imgHeight = this.getHeight();
+          // Clamp coordinates to image bounds
+          const clampedLeft = Math.max(0, Math.floor(left));
+          const clampedTop = Math.max(0, Math.floor(top));
+          const clampedRight = Math.min(imgWidth, Math.floor(left + width));
+          const clampedBottom = Math.min(imgHeight, Math.floor(top + height));
+          // Set all pixels in the region to white (255)
+          for (let y = clampedTop; y < clampedBottom; y++) {
+              const rowOffset = y * imgWidth;
+              for (let x = clampedLeft; x < clampedRight; x++) {
+                  this.buffer[rowOffset + x] = 255;
+              }
+          }
+      }
+      /*@Override*/
+      getRow(y /*int*/, row) {
+          if (y < 0 || y >= this.getHeight()) {
+              throw new IllegalArgumentException('Requested row is outside the image: ' + y);
+          }
+          const width = this.getWidth();
+          if (row === null || row === undefined || row.length < width) {
+              row = new Uint8ClampedArray(width);
+          }
+          const offset = y * width;
+          for (let i = 0; i < width; i++) {
+              row[i] = this.buffer[offset + i];
+          }
+          return row;
+      }
+      /*@Override*/
+      getMatrix() {
+          return this.buffer;
+      }
+      /*@Override*/
+      isCropSupported() {
+          return false;
+      }
+      /*@Override*/
+      isRotateSupported() {
+          return false;
+      }
+      /*@Override*/
+      invert() {
+          return new InvertedLuminanceSource(this);
+      }
+  }
+
+  /*
+   * Copyright 2009 ZXing authors
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *      http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   */
+  /**
+   * Set of 1D barcode formats that return only 2 result points
+   */
+  const ONE_D_FORMATS = new Set([
+      BarcodeFormat$1.CODABAR,
+      BarcodeFormat$1.CODE_39,
+      BarcodeFormat$1.CODE_93,
+      BarcodeFormat$1.CODE_128,
+      BarcodeFormat$1.EAN_8,
+      BarcodeFormat$1.EAN_13,
+      BarcodeFormat$1.ITF,
+      BarcodeFormat$1.RSS_14,
+      BarcodeFormat$1.RSS_EXPANDED,
+      BarcodeFormat$1.UPC_A,
+      BarcodeFormat$1.UPC_E,
+      BarcodeFormat$1.UPC_EAN_EXTENSION,
+  ]);
+  /**
+   * A reader that wraps another reader and provides multi-barcode detection capability.
+   * It uses a sequential white-out approach: decode a barcode, white out its region,
+   * and repeat until no more barcodes are found.
+   */
+  class GenericMultipleBarcodeReader {
+      constructor(delegate) {
+          this.delegate = delegate;
+      }
+      /**
+       * Decodes multiple barcodes in the image.
+       *
+       * @param image The image to decode
+       * @param hints Optional decode hints
+       * @returns Array of decoded Results, empty if none found
+       */
+      decodeMultiple(image, hints) {
+          const results = [];
+          // Create mutable copy of luminance source
+          const mutableSource = new MutableLuminanceSource(image.getLuminanceSource());
+          let bitmap = new BinaryBitmap(new HybridBinarizer(mutableSource));
+          while (true) {
+              try {
+                  const result = this.delegate.decode(bitmap, hints);
+                  // Check for duplicate results (same text at nearly same position)
+                  if (!this.isDuplicate(result, results)) {
+                      results.push(result);
+                      // White out the detected region
+                      const region = this.estimateBarcodeRegion(result);
+                      mutableSource.whiteOutRegion(region.left, region.top, region.width, region.height);
+                      // Create fresh BinaryBitmap (new cache)
+                      bitmap = new BinaryBitmap(new HybridBinarizer(mutableSource));
+                  }
+                  else {
+                      // If we found a duplicate, break to avoid infinite loop
+                      break;
+                  }
+              }
+              catch (e) {
+                  if (e instanceof NotFoundException) {
+                      break; // No more barcodes
+                  }
+                  throw e;
+              }
+          }
+          if (results.length === 0) {
+              throw new NotFoundException('No barcodes found in image');
+          }
+          return results;
+      }
+      /**
+       * Checks if a result is a duplicate of any existing result.
+       */
+      isDuplicate(result, existingResults) {
+          const text = result.getText();
+          const points = result.getResultPoints();
+          for (const existing of existingResults) {
+              // Same text check
+              if (existing.getText() !== text) {
+                  continue;
+              }
+              // Check if positions overlap significantly
+              const existingPoints = existing.getResultPoints();
+              if (points && existingPoints && points.length > 0 && existingPoints.length > 0) {
+                  // Compare centroids
+                  const centroid1 = this.getCentroid(points);
+                  const centroid2 = this.getCentroid(existingPoints);
+                  const distance = Math.sqrt(Math.pow(centroid1.x - centroid2.x, 2) +
+                      Math.pow(centroid1.y - centroid2.y, 2));
+                  // If centroids are within 50 pixels and same text, consider duplicate
+                  if (distance < 50) {
+                      return true;
+                  }
+              }
+          }
+          return false;
+      }
+      /**
+       * Gets the centroid of a set of result points.
+       */
+      getCentroid(points) {
+          let sumX = 0;
+          let sumY = 0;
+          for (const point of points) {
+              sumX += point.getX();
+              sumY += point.getY();
+          }
+          return {
+              x: sumX / points.length,
+              y: sumY / points.length
+          };
+      }
+      /**
+       * Estimates the region occupied by the barcode based on ResultPoints.
+       *
+       * For 2D barcodes (QR, DataMatrix, Aztec): Uses the 3-4 corner points
+       * to compute a bounding box with padding.
+       *
+       * For 1D barcodes: Only 2 points (left/right edges on scan row) are
+       * returned, so we estimate the height based on the barcode width.
+       */
+      estimateBarcodeRegion(result) {
+          const points = result.getResultPoints();
+          const format = result.getBarcodeFormat();
+          if (!points || points.length === 0) {
+              // If no points, return a minimal region (shouldn't happen in practice)
+              return { left: 0, top: 0, width: 0, height: 0 };
+          }
+          // Check if this is a 1D barcode format
+          if (ONE_D_FORMATS.has(format)) {
+              return this.estimateRegion1D(points);
+          }
+          else {
+              return this.estimateRegion2D(points);
+          }
+      }
+      /**
+       * Estimates region for 2D barcodes with 3+ corner points.
+       */
+      estimateRegion2D(points) {
+          let minX = Number.MAX_VALUE;
+          let maxX = Number.MIN_VALUE;
+          let minY = Number.MAX_VALUE;
+          let maxY = Number.MIN_VALUE;
+          for (const point of points) {
+              const x = point.getX();
+              const y = point.getY();
+              minX = Math.min(minX, x);
+              maxX = Math.max(maxX, x);
+              minY = Math.min(minY, y);
+              maxY = Math.max(maxY, y);
+          }
+          const padding = GenericMultipleBarcodeReader.PADDING_2D;
+          return {
+              left: minX - padding,
+              top: minY - padding,
+              width: maxX - minX + 2 * padding,
+              height: maxY - minY + 2 * padding
+          };
+      }
+      /**
+       * Estimates region for 1D barcodes with only 2 points (left/right edges).
+       * Since 1D barcodes only provide start and end positions on the scan line,
+       * we estimate the height as a fraction of the width.
+       */
+      estimateRegion1D(points) {
+          if (points.length < 2) {
+              // Fallback: treat as a point with some padding
+              const point = points[0];
+              const padding = 30;
+              return {
+                  left: point.getX() - padding,
+                  top: point.getY() - padding,
+                  width: 2 * padding,
+                  height: 2 * padding
+              };
+          }
+          const x1 = points[0].getX();
+          const y1 = points[0].getY();
+          const x2 = points[1].getX();
+          const y2 = points[1].getY();
+          const leftX = Math.min(x1, x2);
+          const rightX = Math.max(x1, x2);
+          const avgY = (y1 + y2) / 2;
+          const barcodeWidth = rightX - leftX;
+          // Estimate height as 50% of width (conservative for typical 1D barcodes)
+          // but ensure a minimum height of 30 pixels
+          const estimatedHeight = Math.max(barcodeWidth * 0.5, 30);
+          const padding = GenericMultipleBarcodeReader.PADDING_1D;
+          return {
+              left: leftX - padding,
+              top: avgY - estimatedHeight / 2,
+              width: barcodeWidth + 2 * padding,
+              height: estimatedHeight
+          };
+      }
+  }
+  GenericMultipleBarcodeReader.MIN_DIMENSION_TO_RECUR = 10;
+  GenericMultipleBarcodeReader.PADDING_1D = 5;
+  GenericMultipleBarcodeReader.PADDING_2D = 10;
+
+  var __awaiter = ((globalThis || global || self || window || undefined) && (globalThis || global || self || window || undefined).__awaiter) || function (thisArg, _arguments, P, generator) {
+      function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+      return new (P || (P = Promise))(function (resolve, reject) {
+          function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+          function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+          function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+          step((generator = generator.apply(thisArg, _arguments || [])).next());
+      });
+  };
+  /**
+   * Browser-facing API for multi-barcode detection.
+   * Extends BrowserCodeReader to add methods for detecting multiple barcodes in a single image.
+   *
+   * @deprecated Moving to @aspect/browser
+   */
+  class BrowserMultipleBarcodeReader extends BrowserCodeReader {
+      /**
+       * Creates a new BrowserMultipleBarcodeReader.
+       *
+       * @param hints Optional decode hints
+       * @param timeBetweenScansMillis Time between scans for continuous decoding
+       */
+      constructor(hints = null, timeBetweenScansMillis = 500) {
+          const reader = new MultiFormatReader();
+          reader.setHints(hints);
+          super(reader, timeBetweenScansMillis);
+          this.multiReader = new GenericMultipleBarcodeReader(reader);
+          this._stopMultipleContinuousDecode = false;
+      }
+      set hints(hints) {
+          this._hints = hints || null;
+          this.reader.setHints(hints);
+      }
+      /**
+       * Decodes multiple barcodes from an image element or URL.
+       *
+       * @param source The image element, element ID, or undefined to use URL
+       * @param url Optional URL to decode from
+       * @returns Promise resolving to array of Results
+       */
+      decodeMultipleFromImage(source, url) {
+          return __awaiter(this, void 0, void 0, function* () {
+              if (!source && !url) {
+                  throw new Error('Either an image element or a URL must be provided.');
+              }
+              if (url && !source) {
+                  return this.decodeMultipleFromImageUrl(url);
+              }
+              return this.decodeMultipleFromImageElement(source);
+          });
+      }
+      /**
+       * Decodes multiple barcodes from an image element.
+       */
+      decodeMultipleFromImageElement(source) {
+          return __awaiter(this, void 0, void 0, function* () {
+              if (!source) {
+                  throw new Error('An image element must be provided.');
+              }
+              this.reset();
+              const element = this.prepareImageElement(source);
+              this.imageElement = element;
+              if (this.isImageLoaded(element)) {
+                  return this.decodeMultiple(element);
+              }
+              else {
+                  return this._decodeMultipleOnLoadImage(element);
+              }
+          });
+      }
+      /**
+       * Decodes multiple barcodes from an image URL.
+       */
+      decodeMultipleFromImageUrl(url) {
+          return __awaiter(this, void 0, void 0, function* () {
+              if (!url) {
+                  throw new Error('A URL must be provided.');
+              }
+              this.reset();
+              const element = this.prepareImageElement();
+              this.imageElement = element;
+              const decodeTask = this._decodeMultipleOnLoadImage(element);
+              element.src = url;
+              return decodeTask;
+          });
+      }
+      /**
+       * Decodes multiple barcodes from a video element.
+       */
+      decodeMultipleFromVideoElement(source) {
+          if (!source) {
+              throw new Error('A video element must be provided.');
+          }
+          this.reset();
+          const element = this.prepareVideoElement(source);
+          this.videoElement = element;
+          return this._decodeMultipleOnLoadVideo(element);
+      }
+      /**
+       * Stops the continuous multi-decode loop.
+       */
+      stopMultipleContinuousDecode() {
+          this._stopMultipleContinuousDecode = true;
+      }
+      /**
+       * Continuously decodes multiple barcodes from a video element.
+       *
+       * @param source Video element or element ID
+       * @param callbackFn Callback invoked with array of results
+       */
+      decodeMultipleContinuously(source, callbackFn) {
+          return __awaiter(this, void 0, void 0, function* () {
+              if (!source) {
+                  throw new Error('A video element must be provided.');
+              }
+              this.reset();
+              const element = this.prepareVideoElement(source);
+              this.videoElement = element;
+              yield this.playVideoOnLoadAsync(element);
+              this._decodeMultipleContinuously(element, callbackFn);
+          });
+      }
+      /**
+       * Continuously decodes from video device.
+       *
+       * @param deviceId Device ID or null for default camera
+       * @param videoSource Video element or element ID
+       * @param callbackFn Callback invoked with array of results
+       */
+      decodeMultipleFromVideoDevice(deviceId, videoSource, callbackFn) {
+          return __awaiter(this, void 0, void 0, function* () {
+              let videoConstraints;
+              if (!deviceId) {
+                  videoConstraints = { facingMode: 'environment' };
+              }
+              else {
+                  videoConstraints = { deviceId: { exact: deviceId } };
+              }
+              const constraints = { video: videoConstraints };
+              const stream = yield navigator.mediaDevices.getUserMedia(constraints);
+              this.reset();
+              const video = yield this.attachStreamToVideo(stream, videoSource);
+              this._decodeMultipleContinuously(video, callbackFn);
+          });
+      }
+      /**
+       * Decodes multiple barcodes from a media element.
+       */
+      decodeMultiple(element) {
+          const binaryBitmap = this.createBinaryBitmap(element);
+          return this.decodeMultipleBitmap(binaryBitmap);
+      }
+      /**
+       * Decodes multiple barcodes from a BinaryBitmap.
+       */
+      decodeMultipleBitmap(binaryBitmap) {
+          try {
+              return this.multiReader.decodeMultiple(binaryBitmap, this._hints);
+          }
+          finally {
+              this.reader.reset();
+          }
+      }
+      /**
+       * Internal: decode multiple on image load.
+       */
+      _decodeMultipleOnLoadImage(element) {
+          return new Promise((resolve, reject) => {
+              this.imageLoadedListener = () => {
+                  try {
+                      const results = this.decodeMultiple(element);
+                      resolve(results);
+                  }
+                  catch (e) {
+                      reject(e);
+                  }
+              };
+              element.addEventListener('load', this.imageLoadedListener);
+          });
+      }
+      /**
+       * Internal: decode multiple on video load.
+       */
+      _decodeMultipleOnLoadVideo(videoElement) {
+          return __awaiter(this, void 0, void 0, function* () {
+              yield this.playVideoOnLoadAsync(videoElement);
+              return this.decodeMultiple(videoElement);
+          });
+      }
+      /**
+       * Internal: continuous multi-decode loop.
+       */
+      _decodeMultipleContinuously(element, callbackFn) {
+          this._stopMultipleContinuousDecode = false;
+          const loop = () => {
+              if (this._stopMultipleContinuousDecode) {
+                  this._stopMultipleContinuousDecode = false;
+                  return;
+              }
+              try {
+                  const results = this.decodeMultiple(element);
+                  callbackFn(results, null);
+                  setTimeout(loop, this.timeBetweenScansMillis);
+              }
+              catch (e) {
+                  callbackFn([], e);
+                  setTimeout(loop, this.timeBetweenDecodingAttempts);
+              }
+          };
+          loop();
+      }
+  }
+
   /**
    * @deprecated Moving to @zxing/browser
    *
@@ -27957,6 +28472,7 @@
   exports.BrowserCodeReader = BrowserCodeReader;
   exports.BrowserDatamatrixCodeReader = BrowserDatamatrixCodeReader;
   exports.BrowserMultiFormatReader = BrowserMultiFormatReader;
+  exports.BrowserMultipleBarcodeReader = BrowserMultipleBarcodeReader;
   exports.BrowserPDF417Reader = BrowserPDF417Reader;
   exports.BrowserQRCodeReader = BrowserQRCodeReader;
   exports.BrowserQRCodeSvgWriter = BrowserQRCodeSvgWriter;
@@ -27984,6 +28500,7 @@
   exports.FormatException = FormatException;
   exports.GenericGF = GenericGF;
   exports.GenericGFPoly = GenericGFPoly;
+  exports.GenericMultipleBarcodeReader = GenericMultipleBarcodeReader;
   exports.GlobalHistogramBinarizer = GlobalHistogramBinarizer;
   exports.GridSampler = GridSampler;
   exports.GridSamplerInstance = GridSamplerInstance;
@@ -27998,6 +28515,7 @@
   exports.MultiFormatOneDReader = MultiFormatOneDReader;
   exports.MultiFormatReader = MultiFormatReader;
   exports.MultiFormatWriter = MultiFormatWriter;
+  exports.MutableLuminanceSource = MutableLuminanceSource;
   exports.NotFoundException = NotFoundException;
   exports.OneDReader = OneDReader;
   exports.PDF417DecodedBitStreamParser = DecodedBitStreamParser;

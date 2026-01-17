@@ -26,6 +26,8 @@ export { default as Result } from './core/Result';
 export { default as ResultMetadataType } from './core/ResultMetadataType';
 export { default as RGBLuminanceSource } from './core/RGBLuminanceSource';
 export { default as ResultPoint } from './core/ResultPoint';
+export { default as GenericMultipleBarcodeReader } from './core/multi/GenericMultipleBarcodeReader';
+export { default as MutableLuminanceSource } from './core/multi/MutableLuminanceSource';
 // core/util
 export { default as ZXingSystem } from './core/util/System';
 export { default as ZXingStringBuilder } from './core/util/StringBuilder';

@@ -70,6 +70,12 @@ var BinaryBitmap = /** @class */ (function () {
         return this.matrix;
     };
     /**
+     * @return The underlying LuminanceSource.
+     */
+    BinaryBitmap.prototype.getLuminanceSource = function () {
+        return this.binarizer.getLuminanceSource();
+    };
+    /**
      * @return Whether this bitmap can be cropped.
      */
     BinaryBitmap.prototype.isCropSupported = function () {

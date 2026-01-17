@@ -63,6 +63,10 @@ var RGBLuminanceSource_1 = require("./core/RGBLuminanceSource");
 Object.defineProperty(exports, "RGBLuminanceSource", { enumerable: true, get: function () { return RGBLuminanceSource_1.default; } });
 var ResultPoint_1 = require("./core/ResultPoint");
 Object.defineProperty(exports, "ResultPoint", { enumerable: true, get: function () { return ResultPoint_1.default; } });
+var GenericMultipleBarcodeReader_1 = require("./core/multi/GenericMultipleBarcodeReader");
+Object.defineProperty(exports, "GenericMultipleBarcodeReader", { enumerable: true, get: function () { return GenericMultipleBarcodeReader_1.default; } });
+var MutableLuminanceSource_1 = require("./core/multi/MutableLuminanceSource");
+Object.defineProperty(exports, "MutableLuminanceSource", { enumerable: true, get: function () { return MutableLuminanceSource_1.default; } });
 // core/util
 var System_1 = require("./core/util/System");
 Object.defineProperty(exports, "ZXingSystem", { enumerable: true, get: function () { return System_1.default; } });

@@ -68,6 +68,12 @@ export default class BinaryBitmap {
         return this.matrix;
     }
     /**
+     * @return The underlying LuminanceSource.
+     */
+    getLuminanceSource() {
+        return this.binarizer.getLuminanceSource();
+    }
+    /**
      * @return Whether this bitmap can be cropped.
      */
     isCropSupported() {

@@ -7,6 +7,7 @@
 import Binarizer from './Binarizer';
 import BitArray from './common/BitArray';
 import BitMatrix from './common/BitMatrix';
+import LuminanceSource from './LuminanceSource';
 export default class BinaryBitmap {
     private binarizer;
     private matrix;
@@ -41,6 +42,10 @@ export default class BinaryBitmap {
      * @throws NotFoundException if image can't be binarized to make a matrix
      */
     getBlackMatrix(): BitMatrix;
+    /**
+     * @return The underlying LuminanceSource.
+     */
+    getLuminanceSource(): LuminanceSource;
     /**
      * @return Whether this bitmap can be cropped.
      */

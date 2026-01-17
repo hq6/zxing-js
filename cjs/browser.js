@@ -16,6 +16,7 @@ __exportStar(require("./browser/BrowserBarcodeReader"), exports);
 __exportStar(require("./browser/BrowserCodeReader"), exports);
 __exportStar(require("./browser/BrowserDatamatrixCodeReader"), exports);
 __exportStar(require("./browser/BrowserMultiFormatReader"), exports);
+__exportStar(require("./browser/BrowserMultipleBarcodeReader"), exports);
 __exportStar(require("./browser/BrowserPDF417Reader"), exports);
 __exportStar(require("./browser/BrowserQRCodeReader"), exports);
 __exportStar(require("./browser/BrowserQRCodeSvgWriter"), exports);
